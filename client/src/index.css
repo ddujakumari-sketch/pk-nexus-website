@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL DARK THEME — PK Nexus Technology
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --bg-main:    #171717;
+  --bg-sec:     #1E1E1E;
+  --bg-card:    #242424;
+  --bg-alt:     #202020;
+  --orange:     #FB923C;
+  --orange-lt:  #FDBA74;
+  --orange-acc: #F97316;
+  --orange-dk:  #EA580C;
+  --text-main:  #FFFFFF;
+  --text-sec:   #D1D5DB;
+  --text-muted: #A3A3A3;
+  --border:     rgba(251,146,60,0.18);
+  --border-sub: rgba(255,255,255,0.07);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-sec);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,h2,h3,h4,h5,h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--text-main);
+  }
+  *:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 cursor-pointer hover:-translate-y-0.5;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dk));
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(249,115,22,0.30);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 26px rgba(249,115,22,0.42);
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 cursor-pointer hover:-translate-y-0.5;
+    padding: 0.72rem 1.5rem;
+    background: transparent;
+    color: var(--orange-lt);
+    border: 1.5px solid var(--orange);
+  }
+  .btn-outline:hover {
+    background: rgba(251,146,60,0.10);
+    color: #fff;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-colors duration-200 cursor-pointer;
+    padding: 0.6rem 1.2rem;
+    color: var(--orange-lt);
+    background: rgba(251,146,60,0.08);
+  }
+  .btn-ghost:hover { background: rgba(251,146,60,0.14); }
+
+  /* ── Cards ── */
+  .card {
+    border-radius: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .card:hover {
+    border-color: rgba(251,146,60,0.35);
+    box-shadow: 0 8px 32px rgba(249,115,22,0.10);
+  }
+  .card-alt {
+    border-radius: 1rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border-sub);
+  }
+
+  /* ── Layout ── */
+  .section-pad   { @apply py-20 px-4 sm:px-6 lg:px-8; }
+  .container-max { @apply max-w-7xl mx-auto; }
+
+  /* ── Typography ── */
+  .h-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    line-height: 1.1;
+    color: var(--text-main);
+  }
+  .h-section {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: var(--text-main);
+  }
+  .h-card {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-main);
+  }
+  .text-lead { color: var(--text-sec); font-size: 1.08rem; line-height: 1.7; }
+  .text-muted-dark { color: var(--text-muted); }
+
+  /* ── Label tag ── */
+  .label-tag {
+    @apply inline-flex items-center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange-lt);
+    background: rgba(251,146,60,0.10);
+    border: 1px solid rgba(251,146,60,0.28);
+    border-radius: 999px;
+    padding: 0.28rem 0.85rem;
+    margin-bottom: 0.65rem;
+  }
+
+  /* ── Section BG helpers ── */
+  .bg-dark-main  { background: var(--bg-main); }
+  .bg-dark-sec   { background: var(--bg-sec); }
+  .bg-dark-card  { background: var(--bg-card); }
+  .bg-dark-alt   { background: var(--bg-alt); }
+
+  /* ── Orange divider line ── */
+  .orange-line {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange) 35%, var(--orange-dk) 65%, transparent);
+  }
+
+  /* ── Input / select ── */
+  .input-dark {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.6rem;
+    border-radius: 0.75rem;
+    background: var(--bg-sec);
+    border: 1px solid var(--border-sub);
+    color: var(--text-main);
+    font-size: 0.875rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .input-dark::placeholder { color: var(--text-muted); }
+  .input-dark:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(251,146,60,0.12);
+  }
+  .input-dark-err {
+    border-color: #EF4444 !important;
+  }
+  .select-dark {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--bg-sec);
+    border: 1px solid var(--border-sub);
+    color: var(--text-main);
+    font-size: 0.875rem;
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .select-dark:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(251,146,60,0.12); }
+
+  /* ── Dot grid background ── */
+  .dot-grid {
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #171717; }
+::-webkit-scrollbar-thumb { background: #F97316; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #FB923C; }
+
+/* ── Selection ── */
+::selection { background: rgba(251,146,60,0.25); color: #fff; }
+
+/* ── Spin / float animations ── */
+@keyframes pk-spin  { from { transform: rotate(0deg) }   to { transform: rotate(360deg) } }
+@keyframes pk-float {
+  0%,100% { transform: translate(-50%,-50%) translateY(0px)   }
+  50%     { transform: translate(-50%,-50%) translateY(-10px) }
+}
+@keyframes pk-pulse-ring {
+  0%   { transform: scale(0.95); opacity: 0.5 }
+  70%  { transform: scale(1.08); opacity: 0   }
+  100% { transform: scale(0.95); opacity: 0   }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
